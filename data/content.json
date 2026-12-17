@@ -1,31 +1,24 @@
 {
-  "_readme": "Edit this file to update the site. 'status' is the pill at the top of the page. 'projects' are the featured case studies, shown in the order listed. 'experience' is the Additional Experience list. Each project's 'images' list names files in /images: for an entry with file 'canadarm2-1', the site loads canadarm2-1-640.webp, -960, -1440 and -1920 (all 2:1). Leave 'images' empty and set 'imageNote' for work whose photos can't be shown. An experience entry can also take an optional 'link': {\"label\": ..., \"url\": ...}. A project can also take an optional 'links' list of {\"label\": ..., \"url\": ...}, shown under its tags.",
+  "_readme": "Edit this file to update the site. 'status' is the pill at the top of the page. 'projects' are the featured case studies, shown in the order listed. 'experience' is the Additional Experience list. Each project's 'images' list names files in /images: for an entry with file 'canadarm2-1', the site loads canadarm2-1-640.webp, -960, -1440 and -1920 (all 2:1). Leave 'images' empty and set 'imageNote' for work whose photos can't be shown. An experience entry can also take an optional 'link': {\"label\": ..., \"url\": ...}. A project can also take an optional 'links' list of {\"label\": ..., \"url\": ...}, shown under its tags. A media entry can be a video instead of a photo: {\"video\": \"videos/name.mp4\", \"poster\": ..., \"caption\": ..., \"alt\": ...}, where 'poster' names a photo set in /images like 'file' does; videos never autoplay and load only when played. On the page, each case study shows its Challenge, Outcome and tags; its Approach and links open with Read more. 'highlights' are the numbers under the hero, each linking to the project whose id it names.",
   "status": "Seeking full-time roles starting Summer 2027",
-  "projects": [
+  "highlights": [
     {
-      "id": "neuro42",
-      "code": "WORK · NEURO42",
-      "title": "MRI-Compatible Hardware for a Scanner & Neurosurgical Robot",
-      "role": "MRI & Robotics Mechanical Engineering Intern",
-      "org": "Neuro42, San Francisco, CA",
-      "dates": "10/2026 – Present",
-      "images": [],
-      "imageNote": "Photos from this internship aren't shown — Neuro42's hardware is proprietary.",
-      "problem": "Neuro42 is building an MRI scanner alongside a neurosurgical robot, so every mechanical part has to work inside the scanner and integrate cleanly with electrical, embedded, and software subsystems.",
-      "approach": [
-        "Designing and prototyping scanner and robot components in CAD, releasing drawings, and iterating quickly with 3D-printed parts.",
-        "Assembling, integrating, and troubleshooting mechanical, pneumatic, and electromechanical systems for validation.",
-        "Working directly with the mechanical, electrical, embedded, and software teams to integrate MRI-compatible hardware."
-      ],
-      "outcome": "I run hardware tests and document failure modes, results, and fixes, which feed straight into the next design iteration. Those iterations have resolved system-integration issues and improved overall product reliability.",
-      "tags": [
-        "CAD & Drawings",
-        "3D Printing",
-        "Pneumatics",
-        "Electromechanical Integration",
-        "Failure Analysis"
-      ]
+      "value": "44 / 44",
+      "label": "robot moves made on the first try in a full game of Chinese checkers against a person",
+      "project": "robotic-chinese-checkers"
     },
+    {
+      "value": "Hours → ~30 min",
+      "label": "test-data analysis turnaround after I automated the pipeline at Acutronic",
+      "project": "acutronic-fea"
+    },
+    {
+      "value": "Top 5",
+      "label": "internationally, every year I competed with Aggie Robotics in VEXU",
+      "project": "aggie-robotics-vexu"
+    }
+  ],
+  "projects": [
     {
       "id": "robotic-chinese-checkers",
       "code": "PROJ · CHINESE-CHECKERS",
@@ -35,9 +28,10 @@
       "dates": "10/2026 – 12/2026",
       "images": [
         {
-          "file": "chinese-checkers-1",
-          "caption": "A full 88-turn game against a person, from the sped-up game video",
-          "alt": "A UR7e arm behind a hexagonal plywood Chinese checkers board with colored glass marbles, ArUco tags and a person's hand at the edge, with the labels Superintelligent UR7e and Matthew, Chinese Checkers Pro."
+          "video": "videos/chinese-checkers-timelapse.mp4",
+          "poster": "chinese-checkers-1",
+          "caption": "Video: a full 88-turn game against a person, sped up. The robot plays blue.",
+          "alt": "Sped-up video of a UR7e arm playing a full game of Chinese checkers against a person on a hexagonal plywood board with colored glass marbles."
         },
         {
           "file": "chinese-checkers-2",
@@ -92,6 +86,30 @@
           "label": "Code on GitHub",
           "url": "https://github.com/Ahyee-P/eecs106a-final-project"
         }
+      ]
+    },
+    {
+      "id": "neuro42",
+      "code": "WORK · NEURO42",
+      "title": "MRI-Compatible Hardware for a Scanner & Neurosurgical Robot",
+      "role": "MRI & Robotics Mechanical Engineering Intern",
+      "org": "Neuro42, San Francisco, CA",
+      "dates": "10/2026 – Present",
+      "images": [],
+      "imageNote": "Photos from this internship aren't shown — Neuro42's hardware is proprietary.",
+      "problem": "Neuro42 is building an MRI scanner alongside a neurosurgical robot, so every mechanical part has to work inside the scanner and integrate cleanly with electrical, embedded, and software subsystems.",
+      "approach": [
+        "Designing and prototyping scanner and robot components in CAD, releasing drawings, and iterating quickly with 3D-printed parts.",
+        "Assembling, integrating, and troubleshooting mechanical, pneumatic, and electromechanical systems for validation.",
+        "Working directly with the mechanical, electrical, embedded, and software teams to integrate MRI-compatible hardware."
+      ],
+      "outcome": "I run hardware tests and document failure modes, results, and fixes, which feed straight into the next design iteration. Those iterations have resolved system-integration issues and improved overall product reliability.",
+      "tags": [
+        "CAD & Drawings",
+        "3D Printing",
+        "Pneumatics",
+        "Electromechanical Integration",
+        "Failure Analysis"
       ]
     },
     {
