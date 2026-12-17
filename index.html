@@ -362,6 +362,7 @@
   .exp-points li{ margin-bottom:4px; }
   .exp-points li::marker{ color:var(--accent-2); }
   .exp-link{ margin:10px 0 0; font-family:var(--mono); font-size:13px; }
+  .spec-links{ display:flex; flex-wrap:wrap; gap:6px 18px; margin:14px 0 0; font-family:var(--mono); font-size:13px; }
 
   /* ---------- SKILLS ---------- */
   .skill-grid{ display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--border); border-radius:4px; overflow:hidden; }
@@ -458,7 +459,7 @@
         <span id="statusText">Seeking full-time roles starting Summer 2027</span>
       </p>
       <h1 class="title">I build the control loops and sensor stacks that let hardware move on purpose.</h1>
-      <p class="lede">I'm a mechanical engineer pursuing an MEng in Controls of Robotic and Autonomous Systems at UC Berkeley, and I'm currently an MRI &amp; robotics intern at Neuro42. I've written the inverse kinematics for a simulated Canadarm2, instrumented a solar car's suspension with a real-time sensor stack, and validated actuation hardware with FEA.</p>
+      <p class="lede">I'm a mechanical engineer pursuing an MEng in Controls of Robotic and Autonomous Systems at UC Berkeley, and I'm currently an MRI &amp; robotics intern at Neuro42. I've written the inverse kinematics for a simulated Canadarm2, led the software for a UR7e arm that plays Chinese checkers against people, instrumented a solar car's suspension with a real-time sensor stack, and validated actuation hardware with FEA.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="mailto:avipunjabi10@gmail.com">Email me</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/avi-punjabi/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
@@ -502,7 +503,7 @@
       <strong>I work across the full stack of a hardware project:</strong> deriving the control law, writing the firmware and dashboards that measure it, building the rig that tests it, and running the analysis that shows the part will hold.
     </p>
     <p class="summary">
-      At Texas A&amp;M I led robot-kinematics research for Canadarm2, ran data acquisition for a sensor-fused suspension test rig, and captained VEXU robotics teams through two international competitions. I'm now designing hardware at Neuro42 and Space Kinetic while I finish my MEng at Berkeley. I do my best work on small, fast-moving teams that run tight design–simulation–test loops, especially in robotics and autonomous systems, where controls, mechanics, and electronics all meet.
+      At Texas A&amp;M I led robot-kinematics research for Canadarm2, ran data acquisition for a sensor-fused suspension test rig, and captained VEXU robotics teams through two international competitions. At Berkeley I led the software for a robot arm that plays full games of Chinese checkers against people, from board registration and perception to a constrained MPC. I'm now designing hardware at Neuro42 and Space Kinetic while I finish my MEng at Berkeley. I do my best work on small, fast-moving teams that run tight design–simulation–test loops, especially in robotics and autonomous systems, where controls, mechanics, and electronics all meet.
     </p>
   </div>
 </section>
@@ -610,11 +611,11 @@
     <div class="skill-grid">
       <div class="skill-cell">
         <h3 class="skill-label">Controls &amp; Autonomy</h3>
-        <p class="skill-value">Control system design, robot kinematics &amp; dynamics, Jacobian-based velocity control, Kalman filtering &amp; sensor fusion, reinforcement learning</p>
+        <p class="skill-value">Control system design, robot kinematics &amp; dynamics, Jacobian-based velocity control, model predictive control, QP optimization, Kalman filtering &amp; sensor fusion, reinforcement learning</p>
       </div>
       <div class="skill-cell">
         <h3 class="skill-label">Simulation &amp; Perception</h3>
-        <p class="skill-value">MuJoCo, OpenCV, Docker, simulation-based validation</p>
+        <p class="skill-value">MuJoCo, OpenCV, Docker, simulation-based validation, ArUco pose estimation, hand-eye calibration, RGB-D (RealSense)</p>
       </div>
       <div class="skill-cell">
         <h3 class="skill-label">Software</h3>
@@ -1064,7 +1065,14 @@
     const dl = h('dl', { class: 'case' }, rows.map(r => h('div', { class: 'case-row' }, [h('dt', { text: r[0] }), h('dd', null, [r[1]])])));
 
     const chips = h('ul', { class: 'chip-row', 'aria-label': 'Tools and skills' }, (p.tags || []).map(t => h('li', { class: 'chip', text: t })));
-    art.appendChild(h('div', { class: 'spec-body' }, [head, dl, chips]));
+    const links = (p.links || []).filter(l => l && l.url);
+    const linkRow = links.length ? h('p', { class: 'spec-links' }, links.map(l =>
+      h('a', { href: l.url, target: '_blank', rel: 'noopener' }, [
+        (l.label || 'Link') + ' ',
+        h('span', { 'aria-hidden': 'true', text: '↗' }),
+        h('span', { class: 'sr-only', text: '(opens in a new tab)' })
+      ]))) : null;
+    art.appendChild(h('div', { class: 'spec-body' }, [head, dl, chips, linkRow]));
     return art;
   }
 
