@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Avi Punjabi — Controls & Mechatronics Engineer</title>
-<meta name="description" content="Avi Punjabi is a controls and mechatronics engineer and UC Berkeley MEng student working on robot kinematics, sensor fusion, embedded data acquisition, and hardware validation. Seeking full-time roles starting Summer 2027.">
+<meta name="description" content="Avi Punjabi is a controls and mechatronics engineer and UC Berkeley MEng student working on robot kinematics, model predictive control, robot perception, sensor fusion, embedded data acquisition, and hardware validation. Seeking full-time roles starting Summer 2027.">
 <link rel="canonical" href="https://avipunjabi.com/">
 <meta name="author" content="Avi Punjabi">
 <meta name="theme-color" content="#1f3a5f">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Avi Punjabi">
 <meta property="og:title" content="Avi Punjabi — Controls & Mechatronics Engineer">
-<meta property="og:description" content="Robot kinematics, sensor fusion, and hardware validation — UC Berkeley MEng student seeking full-time roles starting Summer 2027.">
+<meta property="og:description" content="Robot kinematics, model predictive control, perception, and hardware validation — UC Berkeley MEng student seeking full-time roles starting Summer 2027.">
 <meta property="og:url" content="https://avipunjabi.com/">
 <meta property="og:image" content="https://avipunjabi.com/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Avi Punjabi — Controls &amp; Mechatronics Engineer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Avi Punjabi — Controls & Mechatronics Engineer">
-<meta name="twitter:description" content="Robot kinematics, sensor fusion, and hardware validation — UC Berkeley MEng student seeking full-time roles starting Summer 2027.">
+<meta name="twitter:description" content="Robot kinematics, model predictive control, perception, and hardware validation — UC Berkeley MEng student seeking full-time roles starting Summer 2027.">
 <meta name="twitter:image" content="https://avipunjabi.com/og-image.png">
 <meta name="twitter:image:alt" content="Avi Punjabi — Controls &amp; Mechatronics Engineer">
 
@@ -41,11 +41,11 @@
   "url": "https://avipunjabi.com/",
   "image": "https://avipunjabi.com/images/headshot-800.webp",
   "jobTitle": "Controls & Mechatronics Engineer",
-  "description": "Controls and mechatronics engineer and UC Berkeley MEng student working on robot kinematics, sensor fusion, and hardware validation.",
+  "description": "Controls and mechatronics engineer and UC Berkeley MEng student working on robot kinematics, model predictive control, robot perception, sensor fusion, and hardware validation.",
   "address": { "@type": "PostalAddress", "addressLocality": "Berkeley", "addressRegion": "CA", "addressCountry": "US" },
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "Texas A&M University" },
   "affiliation": { "@type": "CollegeOrUniversity", "name": "University of California, Berkeley" },
-  "knowsAbout": ["Control systems", "Robot kinematics", "Inverse kinematics", "Sensor fusion", "Kalman filtering", "Data acquisition", "Embedded systems", "ROS2", "Finite element analysis", "Mechanical design"],
+  "knowsAbout": ["Control systems", "Model predictive control", "Robot kinematics", "Inverse kinematics", "Motion planning", "Computer vision", "Hand-eye calibration", "Sensor fusion", "Kalman filtering", "Data acquisition", "Embedded systems", "ROS 2", "Finite element analysis", "Mechanical design"],
   "sameAs": ["https://www.linkedin.com/in/avi-punjabi/"]
 }
 </script>
@@ -168,6 +168,19 @@
   .btn-primary:hover{ background:var(--accent-hover); }
   .btn-ghost:hover{ border-color:var(--accent); color:var(--accent); }
 
+  /* ---------- HIGHLIGHTS ---------- */
+  .highlights{ list-style:none; margin:36px 0 0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .highlights[hidden]{ display:none; }
+  @media (max-width:760px){ .highlights{ grid-template-columns:1fr; margin-top:28px; gap:10px; } }
+  .highlights a{
+    display:block; height:100%; text-decoration:none; color:var(--text-dim);
+    border:1px solid var(--border); background:var(--bg-panel); border-radius:4px; padding:14px 16px;
+    transition:border-color .15s ease;
+  }
+  .highlights a:hover{ border-color:var(--accent); }
+  .hl-value{ display:block; font-family:var(--mono); font-size:20px; font-weight:600; color:var(--accent); letter-spacing:-0.01em; margin-bottom:4px; font-variant-numeric:tabular-nums; }
+  .hl-label{ display:block; font-size:14px; line-height:1.5; }
+
   /* ---------- IK ARM DEMO ---------- */
   .arm-panel{ border:1px solid var(--border); background:var(--bg-panel); border-radius:4px; padding:14px; }
   .arm-caption{
@@ -229,6 +242,7 @@
   .carousel-track{ display:flex; height:100%; transition:transform .35s ease; }
   .carousel-slide{ flex:0 0 100%; height:100%; }
   .carousel-slide img{ width:100%; height:100%; object-fit:cover; display:block; user-select:none; -webkit-user-drag:none; }
+  .carousel-slide video{ width:100%; height:100%; object-fit:contain; display:block; background:#11151c; }
   .carousel-btn{
     position:absolute; top:50%; transform:translateY(-50%); z-index:2;
     width:40px; height:40px; border-radius:50%; border:1px solid var(--border-strong);
@@ -246,6 +260,7 @@
     background:rgba(255,255,255,0.85); border:1px solid rgba(28,35,48,0.45);
   }
   .carousel-dot[aria-current="true"]::before{ background:var(--accent); border-color:#fff; }
+  .carousel.on-video .carousel-dots{ display:none; }   /* would sit on the video's own controls */
   .carousel-caption{
     display:flex; justify-content:space-between; gap:12px;
     padding:9px 24px; font-family:var(--mono); font-size:12px; color:var(--text-faint);
@@ -279,6 +294,16 @@
   .case{ margin:0 0 18px; }
   .case-row{ display:grid; grid-template-columns:104px 1fr; gap:16px; padding:12px 0; border-top:1px solid var(--border); }
   .case-row:first-child{ border-top:none; padding-top:0; }
+  .case-row[hidden], .spec-links[hidden]{ display:none; }
+  .more-btn{
+    margin-top:16px; font-family:var(--mono); font-size:12.5px; letter-spacing:0.02em; color:var(--accent);
+    background:var(--bg-panel); border:1px solid var(--border-strong); border-radius:3px;
+    min-height:40px; padding:0 14px; cursor:pointer; display:inline-flex; align-items:center; gap:6px;
+    transition:border-color .15s ease;
+  }
+  .more-btn:hover{ border-color:var(--accent); }
+  .more-btn svg{ width:14px; height:14px; transition:transform .15s ease; }
+  .more-btn[aria-expanded="true"] svg{ transform:rotate(180deg); }
   .case dt{ font-family:var(--mono); font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent-2); font-weight:600; padding-top:2px; }
   .case dd{ margin:0; color:var(--text-dim); font-size:15px; }
   .case dd p{ margin:0; }
@@ -493,6 +518,9 @@
         <p>Links are drawn at L1 = 1.10 m and L2 = 0.95 m.</p>
       </div>
     </figure>
+  </div>
+  <div class="wrap">
+    <ul class="highlights" id="highlights" aria-label="Highlights" hidden></ul>
   </div>
 </header>
 
@@ -972,19 +1000,31 @@
     });
     const track = h('div', { class: 'carousel-track' });
     imgs.forEach((im, i) => {
-      const srcset = IMG_WIDTHS.map(w => 'images/' + im.file + '-' + w + '.webp ' + w + 'w').join(', ');
-      const img = h('img', {
-        src: 'images/' + im.file + '-960.webp', srcset: srcset, sizes: SIZES,
-        width: '1920', height: '960', alt: im.alt || im.caption || '',
-        loading: 'lazy', decoding: 'async', draggable: 'false'
-      });
+      let media;
+      if (im.video){
+        // Never autoplays, and preload="none" means the file only downloads once someone presses play.
+        media = h('video', {
+          src: im.video, poster: im.poster ? 'images/' + im.poster + '-1440.webp' : null,
+          preload: 'none', controls: '', playsinline: '', muted: '',
+          width: '1920', height: '960', 'aria-label': im.alt || im.caption || 'Video'
+        });
+        media.muted = true;
+      } else {
+        const srcset = IMG_WIDTHS.map(w => 'images/' + im.file + '-' + w + '.webp ' + w + 'w').join(', ');
+        media = h('img', {
+          src: 'images/' + im.file + '-960.webp', srcset: srcset, sizes: SIZES,
+          width: '1920', height: '960', alt: im.alt || im.caption || '',
+          loading: 'lazy', decoding: 'async', draggable: 'false'
+        });
+      }
       track.appendChild(h('div', {
         class: 'carousel-slide',
         role: n > 1 ? 'group' : null,
         'aria-roledescription': n > 1 ? 'slide' : null,
         'aria-label': n > 1 ? (i + 1) + ' of ' + n : null,
         'aria-hidden': i === 0 ? null : 'true'
-      }, [img]));
+      }, [media]));
+      if (i !== 0) track.lastChild.inert = true;   // keeps off-screen video controls out of the tab order
     });
     region.appendChild(track);
 
@@ -1010,15 +1050,21 @@
         track.style.transform = 'translateX(-' + (index * 100) + '%)';
         for (let k = 0; k < n; k++){
           if (k === index) slides[k].removeAttribute('aria-hidden'); else slides[k].setAttribute('aria-hidden', 'true');
+          slides[k].inert = k !== index;
+          const v = slides[k].querySelector('video');
+          if (v && k !== index && !v.paused) v.pause();
           dotEls[k].setAttribute('aria-current', String(k === index));
         }
         captionText.textContent = imgs[index].caption || '';
         count.textContent = (index + 1) + ' / ' + n;
+        region.classList.toggle('on-video', !!imgs[index].video);
       }
+      region.classList.toggle('on-video', !!imgs[0].video);
       prev.addEventListener('click', () => goTo(index - 1));
       next.addEventListener('click', () => goTo(index + 1));
       dotEls.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
       region.addEventListener('keydown', e => {
+        if (e.target.closest('video')) return;   // arrow keys seek the video instead
         const map = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: n - 1 };
         if (!(e.key in map)) return;
         e.preventDefault();
@@ -1027,7 +1073,8 @@
 
       // Swipe: horizontal drags change slides; vertical drags still scroll the page (touch-action: pan-y).
       let sx = null, sy = null;
-      region.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse'){ sx = e.clientX; sy = e.clientY; } });
+      // Drags that start on a video's controls (e.g. scrubbing) don't change slides.
+      region.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !e.target.closest('video')){ sx = e.clientX; sy = e.clientY; } });
       region.addEventListener('pointerup', e => {
         if (sx === null) return;
         const dx = e.clientX - sx, dy = e.clientY - sy;
@@ -1058,21 +1105,43 @@
       h('div', { class: 'spec-meta', text: p.dates })
     ]);
 
+    // Challenge and Outcome always show; Approach and links sit behind "Read more".
     const rows = [];
     if (p.problem) rows.push(['Challenge', h('p', { text: p.problem })]);
-    if (p.approach && p.approach.length) rows.push(['Approach', h('ul', null, p.approach.map(a => h('li', { text: a })))]);
+    if (p.approach && p.approach.length) rows.push(['Approach', h('ul', null, p.approach.map(a => h('li', { text: a }))), p.id + '-approach']);
     if (p.outcome) rows.push(['Outcome', h('p', { text: p.outcome })]);
-    const dl = h('dl', { class: 'case' }, rows.map(r => h('div', { class: 'case-row' }, [h('dt', { text: r[0] }), h('dd', null, [r[1]])])));
+    const dl = h('dl', { class: 'case' }, rows.map(r => {
+      const row = h('div', { class: 'case-row', id: r[2] || null }, [h('dt', { text: r[0] }), h('dd', null, [r[1]])]);
+      if (r[2]) row.hidden = true;
+      return row;
+    }));
 
     const chips = h('ul', { class: 'chip-row', 'aria-label': 'Tools and skills' }, (p.tags || []).map(t => h('li', { class: 'chip', text: t })));
     const links = (p.links || []).filter(l => l && l.url);
-    const linkRow = links.length ? h('p', { class: 'spec-links' }, links.map(l =>
+    const linkRow = links.length ? h('p', { class: 'spec-links', id: p.id + '-links', hidden: '' }, links.map(l =>
       h('a', { href: l.url, target: '_blank', rel: 'noopener' }, [
         (l.label || 'Link') + ' ',
         h('span', { 'aria-hidden': 'true', text: '↗' }),
         h('span', { class: 'sr-only', text: '(opens in a new tab)' })
       ]))) : null;
-    art.appendChild(h('div', { class: 'spec-body' }, [head, dl, chips, linkRow]));
+    const hiddenParts = [dl.querySelector('[hidden]'), linkRow].filter(Boolean);
+    let moreBtn = null;
+    if (hiddenParts.length){
+      const label = h('span', { text: 'Read more' });
+      moreBtn = h('button', {
+        type: 'button', class: 'more-btn', 'aria-expanded': 'false',
+        'aria-controls': hiddenParts.map(x => x.id).join(' ')
+      }, [label, svgIcon('<path d="M6 9l6 6 6-6"/>')]);
+      moreBtn.addEventListener('click', () => {
+        const open = moreBtn.getAttribute('aria-expanded') !== 'true';
+        hiddenParts.forEach(x => { x.hidden = !open; });
+        moreBtn.setAttribute('aria-expanded', String(open));
+        label.textContent = open ? 'Show less' : 'Read more';
+        // After collapsing a long case study, bring its top back into view if it scrolled away.
+        if (!open && art.getBoundingClientRect().top < 0) art.scrollIntoView({ block: 'start' });
+      });
+    }
+    art.appendChild(h('div', { class: 'spec-body' }, [head, dl, chips, linkRow, moreBtn]));
     return art;
   }
 
@@ -1101,6 +1170,14 @@
     .then(data => {
       if (data.status) document.getElementById('statusText').textContent = data.status;
       else document.getElementById('status').hidden = true;
+      const hl = document.getElementById('highlights');
+      (data.highlights || []).forEach(x => hl.appendChild(h('li', null, [
+        h('a', { href: x.project ? '#' + x.project : '#projects' }, [
+          h('span', { class: 'hl-value', text: x.value }),
+          h('span', { class: 'hl-label', text: x.label })
+        ])
+      ])));
+      hl.hidden = !hl.children.length;
       (data.projects || []).forEach(p => projectList.appendChild(buildProject(p)));
       (data.experience || []).forEach(x => experienceList.appendChild(buildExperience(x)));
       // If the page was opened with a #hash that points into rendered content, jump to it now.
