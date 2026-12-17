@@ -1,5 +1,5 @@
 {
-  "_readme": "Edit this file to update the site. 'status' is the pill at the top of the page. 'projects' are the featured case studies, shown in the order listed. 'experience' is the Additional Experience list. Each project's 'images' list names files in /images: for an entry with file 'canadarm2-1', the site loads canadarm2-1-640.webp, -960, -1440 and -1920 (all 2:1). Leave 'images' empty and set 'imageNote' for work whose photos can't be shown. An experience entry can also take an optional 'link': {\"label\": ..., \"url\": ...}.",
+  "_readme": "Edit this file to update the site. 'status' is the pill at the top of the page. 'projects' are the featured case studies, shown in the order listed. 'experience' is the Additional Experience list. Each project's 'images' list names files in /images: for an entry with file 'canadarm2-1', the site loads canadarm2-1-640.webp, -960, -1440 and -1920 (all 2:1). Leave 'images' empty and set 'imageNote' for work whose photos can't be shown. An experience entry can also take an optional 'link': {\"label\": ..., \"url\": ...}. A project can also take an optional 'links' list of {\"label\": ..., \"url\": ...}, shown under its tags.",
   "status": "Seeking full-time roles starting Summer 2027",
   "projects": [
     {
@@ -24,6 +24,74 @@
         "Pneumatics",
         "Electromechanical Integration",
         "Failure Analysis"
+      ]
+    },
+    {
+      "id": "robotic-chinese-checkers",
+      "code": "PROJ · CHINESE-CHECKERS",
+      "title": "Robotic Chinese Checkers: A UR7e That Plays People",
+      "role": "Robotics Software Lead (team of 4)",
+      "org": "UC Berkeley EECS C106A / ME C206A",
+      "dates": "10/2026 – 12/2026",
+      "images": [
+        {
+          "file": "chinese-checkers-1",
+          "caption": "A full 88-turn game against a person, from the sped-up game video",
+          "alt": "A UR7e arm behind a hexagonal plywood Chinese checkers board with colored glass marbles, ArUco tags and a person's hand at the edge, with the labels Superintelligent UR7e and Matthew, Chinese Checkers Pro."
+        },
+        {
+          "file": "chinese-checkers-2",
+          "caption": "System design: the game, our ROS 2 nodes, and the hardware drivers",
+          "alt": "Diagram: the play node calls board_registration and board_scan through ScanBoard, and move_ball through MoveBall and GoToNamedPose; move_ball calls mpc_controller; the nodes talk to the RealSense D435i, the Robotiq Hand-E and the UR7e driver."
+        },
+        {
+          "file": "chinese-checkers-3",
+          "caption": "Board registration: three ArUco tags, twelve corners, one board pose",
+          "alt": "Top-down photo of the board with the three ArUco tags outlined in orange, labeled ID 1, 2 and 3, and the board's x and y axes drawn from the center hole."
+        },
+        {
+          "file": "chinese-checkers-4",
+          "caption": "The browser interface: the robot's last move (orange) and a hint (green), from the simulated game",
+          "alt": "Browser game interface showing a board map with colored marbles, a panel asking the green player to move, and a player list with blue as the robot and green, red and white as humans."
+        },
+        {
+          "file": "chinese-checkers-5",
+          "caption": "Cheat detection: the cheat the camera sees, and the two moves the robot's undo plans",
+          "alt": "Three star-shaped board diagrams: the position before red's turn, the camera's view after red moved one ball and nudged a blue ball, and the robot's two planned moves that put both balls back."
+        },
+        {
+          "file": "chinese-checkers-6",
+          "caption": "The MPC on the robot: solve time per segment, and the largest sideways offset from the hole axis",
+          "alt": "Two charts over the 40 MPC segments: mean solve times of about 9 to 16 ms with one worst step just over a 45 ms deadline, and the largest sideways offset per segment, 2 to 3 mm on descents and about 0.2 mm on lifts."
+        }
+      ],
+      "problem": "Get a robot arm to play a whole game against a person on a board placed by hand. It has to find the board, read 121 holes of glass marbles, work out the human's move, and place a 25.4 mm marble between full neighbors with about 9 mm of clearance.",
+      "approach": [
+        "Designed the architecture: a plain-Python game engine that calls only three ROS 2 interfaces, so it could play thousands of turns against a simulated robot first.",
+        "Registered the board from three ArUco tags through a hand-eye-calibrated transform chain, then refined it by touching about seven holes with a held marble (16.6 → 1.14 mm RMS).",
+        "Read each hole from glint, L*a*b* color and a depth step, combined by a trained classifier, so black marbles in black inserts are read correctly.",
+        "Wrote our own IK and straight-line planner: every stage is planned before the arm moves, with slow descents along the hole axis.",
+        "Co-developed a constrained linear time-varying MPC for the last 6 cm above a hole, with our own ADMM QP solver (checked against OSQP) and a separate safety layer.",
+        "After the demo: cheat detection where the robot undoes the cheat, 2/3/4/6-player games, and a browser interface."
+      ],
+      "outcome": "In an 88-turn game against a person, all 44 robot moves succeeded on the first attempt (16 of them multi-hop jumps), and the camera read all 44 human moves. On the robot, the MPC completed 40 of 40 segments at 12.3 ms mean solve time, with 7–15× lower peak jerk than the baseline. The post-demo features pass 101 automated tests in simulation, including about 800 random cheats that were all undone.",
+      "tags": [
+        "ROS 2",
+        "Python",
+        "Model Predictive Control",
+        "Computer Vision",
+        "Inverse Kinematics",
+        "UR7e"
+      ],
+      "links": [
+        {
+          "label": "Final report",
+          "url": "https://ryanhaling.github.io/robotic-chinese-checkers/"
+        },
+        {
+          "label": "Code on GitHub",
+          "url": "https://github.com/Ahyee-P/eecs106a-final-project"
+        }
       ]
     },
     {
