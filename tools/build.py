@@ -235,6 +235,11 @@ def replace_region(doc, name, content, nl):
     return pat.sub(lambda m: m.group(1) + nl + content + nl + m.group(3), doc)
 
 
+def render_status(status):
+    # Each " · "-separated part of the status gets its own line in the pill.
+    return "".join(f'<span class="status-part">{esc(part)}</span>' for part in status.split(" · "))
+
+
 def main():
     check = "--check" in sys.argv
     data = json.loads((ROOT / "data/content.json").read_text(encoding="utf-8"))
@@ -242,7 +247,7 @@ def main():
     raw = index.read_bytes().decode("utf-8")
     nl = "\r\n" if "\r\n" in raw else "\n"
     doc = raw
-    doc = replace_region(doc, "status", esc(data.get("status", "")), "")
+    doc = replace_region(doc, "status", render_status(data.get("status", "")), "")
     doc = replace_region(doc, "highlights", render_highlights(data.get("highlights", [])), nl)
     doc = replace_region(doc, "projects", nl.join(render_project(p) for p in data.get("projects", [])), nl)
     doc = replace_region(doc, "experience", nl.join(render_experience(x) for x in data.get("experience", [])), nl)
