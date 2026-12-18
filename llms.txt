@@ -1,0 +1,38 @@
+# Avi Punjabi
+
+> Mechanical engineer (EIT) and UC Berkeley MEng student in Control of Robotic and Autonomous Systems, working across robotics, controls, mechatronics, and mechanical design: robot kinematics, model predictive control, perception, sensor fusion, embedded data acquisition, and hardware validation.
+
+- Status: Seeking full-time roles starting Summer 2027 · Open to relocation
+- U.S. citizen, with ITAR-controlled engineering work at Acutronic Actuation and Space Kinetic
+- Engineer in Training (EIT); passed the Fundamentals of Engineering (FE) Mechanical exam
+- M.Eng. Mechanical Engineering, UC Berkeley, Control of Robotic and Autonomous Systems (08/2026 - 05/2027)
+- B.S. Mechanical Engineering, Minor in Computer Science, Texas A&M University (08/2022 - 05/2026)
+- Location: Berkeley, CA
+
+## Resume
+
+- [Resume (Markdown)](https://avipunjabi.com/resume.md): the full one-page resume as plain text
+- [Resume (PDF)](https://avipunjabi.com/Avi_Punjabi_Resume.pdf)
+
+## Featured work
+
+- [Robotic Chinese Checkers: A UR7e That Plays People](https://avipunjabi.com/#robotic-chinese-checkers): Robotics Software Lead (team of 4), UC Berkeley EECS C106A / ME C206A, 10/2026 – 12/2026. In an 88-turn game against a person, all 44 robot moves succeeded on the first attempt (16 of them multi-hop jumps), and the camera read all 44 human moves. On the robot, the MPC completed 40 of 40 segments at 12.3 ms mean solve time, with 7–15× lower peak jerk than the baseline. The post-demo features pass 101 automated tests in simulation, including about 800 random cheats that were all undone. Links: [Final report](https://ryanhaling.github.io/robotic-chinese-checkers/), [Code on GitHub](https://github.com/Ahyee-P/eecs106a-final-project).
+- [MRI-Compatible Hardware for a Scanner & Neurosurgical Robot](https://avipunjabi.com/#neuro42): MRI & Robotics Mechanical Engineering Intern, Neuro42, San Francisco, CA, 10/2026 – Present. I run hardware tests and document failure modes, results, and fixes, which feed straight into the next design iteration. Those iterations have resolved system-integration issues and improved overall product reliability.
+- [Automated Payload Reload Mechanism for a Reusable Spacecraft](https://avipunjabi.com/#space-kinetic): Mechanical Design Engineer, UC Berkeley MEng Capstone, sponsored by Space Kinetic, 09/2026 – Present. I presented the resulting design changes to Space Kinetic's CTO and engineering experts in formal design reviews. The work is ongoing.
+- [Forward & Inverse Kinematics for Canadarm2](https://avipunjabi.com/#canadarm2-ik): Robot Dynamics Subteam Lead (team of 6), SpaceCraft VR Lab, Texas A&M University, 08/2025 – 05/2026. I led a six-person subteam to a simulated arm that tracks commanded end-effector targets in closed loop. I presented the work as a research poster to faculty and industry judges at the AggiE_Challenge Research Expo.
+- [Multi-Sensor DAQ & Single-Wheel Suspension Tester](https://avipunjabi.com/#suspension-daq): Data Acquisition & Processing Lead, Senior Capstone sponsored by Texas A&M Solar Car Racing, 08/2025 – 05/2026. The measured data validated the team's earlier suspension simulations, confirming the suspension will support the car as designed. I also wrote the rig's SOPs and safety protocols and kept the project within budget through vendor sourcing.
+- [Actuation Hardware Modeling & Validation](https://avipunjabi.com/#acutronic-fea): Mechanical Design Intern, Acutronic Actuation Inc., Austin, TX, 05/2025 – 08/2025. I automated the test-data analysis pipeline in Python, cutting turnaround from multiple hours to about 30 minutes. I also documented the testing and analysis procedures so results stay reproducible across the design team.
+- [VEXU Competition Robots & Flywheel Turret](https://avipunjabi.com/#aggie-robotics-vexu): Team Lead · Treasurer · Underclassman Representative, Aggie Robotics, Texas A&M University, 08/2022 – 06/2025. We placed in the top 5 internationally every year. I led the team through two international VEXU competitions, handling testing, logistics, and budgeting, and running tests in parallel shortened our overall iteration cycle.
+
+## Additional experience
+
+- Suspension System Engineer, Texas A&M Solar Car Racing, 05/2023 – 05/2026. Owned braking and wheel-assembly hardware for a student-built solar race car.
+- Student Research Assistant, INVENT Lab, Texas A&M University, 08/2024 – 04/2025. Tribology research on how electro-adhesion, humidity, and temperature affect friction and wear.
+- Student Research Assistant, Olivia Health — Texas A&M School of Nursing, Bryan, TX, 05/2023 – 07/2024. AI tools for maternal healthcare.
+- Researcher, First Author, Honors Mentor Connection, Plymouth, MN, 08/2020 – 05/2021. Astrophysics research published in the Research Notes of the American Astronomical Society.
+- Deloitte Leadership Allyship & Mentorship Program, Texas A&M Cohort, 02/2024 – 02/2025. Year-long mentorship program.
+
+## Contact
+
+- Email: avipunjabi10@gmail.com
+- [LinkedIn](https://www.linkedin.com/in/avi-punjabi/)
