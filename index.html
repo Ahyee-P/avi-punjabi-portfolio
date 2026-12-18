@@ -630,7 +630,11 @@
   .edu-row{ display:flex; justify-content:space-between; gap:6px 16px; padding:14px 0; border-top:1px solid var(--border); flex-wrap:wrap; }
   .edu-row:first-child{ border-top:none; padding-top:0; }
   .edu-school{ font-weight:600; font-size:15.5px; color:var(--text); margin:0; }
+  .edu-main{ flex:1 1 380px; min-width:0; }
   .edu-degree{ font-size:15px; color:var(--text-dim); margin:0; }
+  .edu-courses{ font-size:14px; line-height:1.6; color:var(--text-dim); margin:8px 0 0; max-width:80ch; }
+  .edu-courses-label{ font-family:var(--mono); font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-faint); margin-right:6px; }
+  .edu-planned{ color:var(--text-faint); font-style:italic; }
   .edu-when{ font-family:var(--mono); font-size:13px; color:var(--text-faint); white-space:nowrap; padding-top:3px; }
   .cert-block{ margin-top:16px; padding-top:14px; border-top:1px solid var(--border); }
   .cert-label{ font-family:var(--mono); font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-faint); margin:0 0 8px; }
@@ -923,16 +927,18 @@
   <div class="wrap">
     <div class="section-head"><h2 id="education-h">Education</h2><div class="rule"></div></div>
     <div class="edu-row">
-      <div>
+      <div class="edu-main">
         <h3 class="edu-school">University of California, Berkeley</h3>
         <p class="edu-degree">M.Eng. Mechanical Engineering — Concentration in Control of Robotic and Autonomous Systems</p>
+        <p class="edu-courses"><span class="edu-courses-label">Relevant coursework</span> Introduction to Robotics, Advanced Control Systems I, Experiential Advanced Control Design I, Experiential Advanced Control Design II <span class="edu-planned">(planned)</span>, Advanced Product Development <span class="edu-planned">(planned)</span></p>
       </div>
       <div class="edu-when">08/2026 – 05/2027</div>
     </div>
     <div class="edu-row">
-      <div>
+      <div class="edu-main">
         <h3 class="edu-school">Texas A&amp;M University</h3>
         <p class="edu-degree">B.S. Mechanical Engineering, Minor in Computer Science</p>
+        <p class="edu-courses"><span class="edu-courses-label">Relevant coursework</span> Dynamic Systems &amp; Controls, Advanced System Dynamics &amp; Controls, Dynamics &amp; Vibrations, Engineering Analysis (Numerical Methods), Machine Learning for Mechanical Engineers, Data Structures &amp; Algorithms, Computer Organization, Principles of Electrical Engineering, Mechanical Measurements, Solid Mechanics, Solid Mechanics in Mechanical Design, Geometric Modeling for Mechanical Design, Materials &amp; Manufacturing Selection in Design</p>
       </div>
       <div class="edu-when">08/2022 – 05/2026</div>
     </div>

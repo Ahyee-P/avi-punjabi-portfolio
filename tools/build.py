@@ -44,6 +44,14 @@ PERSON = {
         "Engineer in Training (EIT); passed the Fundamentals of Engineering (FE) Mechanical exam",
         "M.Eng. Mechanical Engineering, UC Berkeley, Control of Robotic and Autonomous Systems (08/2026 - 05/2027)",
         "B.S. Mechanical Engineering, Minor in Computer Science, Texas A&M University (08/2022 - 05/2026)",
+        "UC Berkeley relevant coursework: Introduction to Robotics, Advanced Control Systems I, "
+        "Experiential Advanced Control Design I; planned for Spring 2027: Experiential Advanced Control Design II, "
+        "Advanced Product Development",
+        "Texas A&M relevant coursework: Dynamic Systems & Controls, Advanced System Dynamics & Controls, "
+        "Dynamics & Vibrations, Engineering Analysis (Numerical Methods), Machine Learning for Mechanical Engineers, "
+        "Data Structures & Algorithms, Computer Organization, Principles of Electrical Engineering, "
+        "Mechanical Measurements, Solid Mechanics, Solid Mechanics in Mechanical Design, "
+        "Geometric Modeling for Mechanical Design, Materials & Manufacturing Selection in Design",
     ],
     # Mirrors the Skills section of the resume, plus PID tuning (Aggie Robotics).
     "knowsAbout": [
