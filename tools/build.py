@@ -209,7 +209,8 @@ def llms_txt(data):
     L += [f'- Location: {", ".join(PERSON["location"][:2])}', "",
           "## Resume", "",
           f"- [Resume (Markdown)]({SITE}resume.md): the full one-page resume as plain text",
-          f"- [Resume (PDF)]({SITE}Avi_Punjabi_Resume.pdf)", "",
+          f"- [Resume (PDF)]({SITE}Avi_Punjabi_Resume.pdf)",
+          f"- [Portfolio (PDF)]({SITE}Avi_Punjabi_Portfolio.pdf): project case studies with photos", "",
           "## Featured work", ""]
     for p in data.get("projects", []):
         line = f'- [{p["title"]}]({SITE}#{p["id"]}): {p["role"]}, {p["org"]}, {p["dates"]}. {p.get("outcome", "")}'

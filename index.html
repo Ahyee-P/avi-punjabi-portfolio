@@ -651,6 +651,8 @@
   .resume-top{ display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:16px; flex-wrap:wrap; }
   .resume-top p{ color:var(--text-dim); font-size:15px; margin:0; max-width:50ch; }
   .resume-actions{ display:flex; gap:10px; flex-wrap:wrap; }
+  .portfolio-panel{ margin-top:16px; }
+  .portfolio-panel .resume-top{ margin-bottom:0; }
   .resume-frame-wrap{ border:1px solid var(--border); border-radius:4px; overflow:hidden; background:var(--bg-subtle); height:min(80vh, 1000px); }
   .resume-frame-wrap iframe{ width:100%; height:100%; border:0; display:block; }
   .resume-thumb{ display:none; text-decoration:none; color:var(--text-faint); }
@@ -956,7 +958,7 @@
 
 <section id="resume" aria-labelledby="resume-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="resume-h">Resume</h2><div class="rule"></div></div>
+    <div class="section-head"><h2 id="resume-h">Resume &amp; Portfolio</h2><div class="rule"></div></div>
     <div class="resume-panel">
       <div class="resume-top">
         <p>My full resume as a one-page PDF.</p>
@@ -972,6 +974,15 @@
         <img src="images/resume-preview.webp" width="900" height="1165" loading="lazy" decoding="async" alt="First page of Avi Punjabi's resume">
         <span>Tap to open the full PDF</span>
       </a>
+    </div>
+    <div class="resume-panel portfolio-panel">
+      <div class="resume-top">
+        <p>My project portfolio as a PDF, for applications that ask for a file.</p>
+        <div class="resume-actions">
+          <a class="btn btn-ghost" href="Avi_Punjabi_Portfolio.pdf" target="_blank" rel="noopener">Open PDF</a>
+          <a class="btn btn-primary" href="Avi_Punjabi_Portfolio.pdf" download>Download PDF</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>

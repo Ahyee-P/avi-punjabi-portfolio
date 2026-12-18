@@ -15,6 +15,7 @@
 
 - [Resume (Markdown)](https://avipunjabi.com/resume.md): the full one-page resume as plain text
 - [Resume (PDF)](https://avipunjabi.com/Avi_Punjabi_Resume.pdf)
+- [Portfolio (PDF)](https://avipunjabi.com/Avi_Punjabi_Portfolio.pdf): project case studies with photos
 
 ## Featured work
 
