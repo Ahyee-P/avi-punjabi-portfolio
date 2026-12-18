@@ -238,8 +238,13 @@ def main():
     doc = replace_region(doc, "projects", nl.join(render_project(p) for p in data.get("projects", [])), nl)
     doc = replace_region(doc, "experience", nl.join(render_experience(x) for x in data.get("experience", [])), nl)
     doc = replace_region(doc, "jsonld", json_ld(data).replace("\n", nl), nl)
-    outputs = {index: doc, ROOT / "llms.txt": llms_txt(data)}
-    stale = [p.name for p, text in outputs.items() if not p.exists() or p.read_bytes().decode("utf-8") != text]
+    llms = ROOT / "llms.txt"
+    # Keep llms.txt's existing line endings (Git on Windows may have checked it out with CRLF).
+    llms_nl = "\r\n" if llms.exists() and b"\r\n" in llms.read_bytes() else "\n"
+    outputs = {index: doc, llms: llms_txt(data).replace("\n", llms_nl)}
+    # Line-ending-only differences don't count as stale.
+    same = lambda p, text: p.exists() and p.read_bytes().decode("utf-8").replace("\r\n", "\n") == text.replace("\r\n", "\n")
+    stale = [p.name for p, text in outputs.items() if not same(p, text)]
     if check:
         if stale:
             sys.exit("Out of date: " + ", ".join(stale) + ". Run: python tools/build.py")
