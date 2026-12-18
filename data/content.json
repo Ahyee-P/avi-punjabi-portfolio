@@ -182,6 +182,7 @@
       "outcome": "I led a six-person subteam to a simulated arm that tracks commanded end-effector targets in closed loop. I presented the work as a research poster to faculty and industry judges at the AggiE_Challenge Research Expo.",
       "tags": [
         "Python",
+        "C++",
         "MATLAB",
         "Jacobian IK",
         "Robot Kinematics",
