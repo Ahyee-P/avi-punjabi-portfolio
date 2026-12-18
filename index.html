@@ -365,7 +365,13 @@
     border-radius:18px;
     padding:7px 16px 7px 14px; margin:0 0 18px; row-gap:4px;
   }
-  @media (max-width:520px){ .status{ border-radius:10px; padding:8px 12px; gap:4px 10px; } }
+  @media (max-width:520px){
+    .status{ border-radius:10px; padding:8px 10px; gap:4px 10px; }
+    /* Shrink the status lines with the screen so "...Summer 2027" stays on one line on phones.
+       26.5 = the longest line's width in characters x 0.6 (Plex Mono's character width);
+       56px = page side padding + pill padding + border. Retune if the status text changes. */
+    .status-part{ font-size:clamp(10px, calc((100vw - 56px) / 26.5), 13px); }
+  }
   #statusText{ flex-basis:100%; }
   .status-part{ display:block; }
   .status-dot{ width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 3px rgba(31,122,77,.18); flex-shrink:0; }
